@@ -169,7 +169,6 @@ Since the methods that trigger generation of a `User` object do not return that 
 
 2. The `events.addUserLoaded` method on `UserManager` takes a callback function as a parameter, and thereafter whenever a `User` is generated the callback will be invoked with that `User` as a parameter.  This can be done any time before generation, and does not need to be done again if other `User` objects are generated later (the same callback will be invoked again).
 
-For me, being in a violently asynchronous environment and required to not call `getUser` until after generation, I'm just not calling getUser at all.  Unfortunately, since the methods that trigger generation don't also provide the generated `User`, and I have a class that abstracts this whole login process away from the rest of the app (and handles the various callbacks) where I want to have methods that always resolve to some user information regardless of whether generation is necessary, I ended up having to make [this library](https://github.com/gastate/capture-lib) to "convert" events to promises.
 
 ### `User` validity
 
@@ -179,7 +178,7 @@ The library makes some attempt to save user information where it can be reloaded
 
 2. Just do a `signinSilent` before you even think about calling `getUser`.  If it resolves, the `User` you get immediately after is valid; if it rejects you need to do an interactive login e.g. with `signinRedirect`.
 
-The `querySessionStatus` method on `UserManager` may be able to give complete status information, but it performs a callback to `silent_redirect_uri` that has a very different query than `signinSilent`, and somehow while I was doing that I didn't think to pass that to `signinSilentCallback` (probably because I hadn't figured out that the different URLs _MUST_ be distinct and was trying to detect based on the query).  But it seems silly to do a `querySessionStatus` which does almost the same thing as a `signinSilent` but might have to be followed by a `signinSilent` anyway.
+The `querySessionStatus` method on `UserManager` may be able to give complete status information, but it performs a callback to `silent_redirect_uri` that has a very different query than `signinSilent`.
 
 * getUser: Returns promise to load the `User` object for the currently authenticated user.
 
