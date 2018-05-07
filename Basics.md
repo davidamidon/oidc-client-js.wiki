@@ -9,7 +9,7 @@ The redirect will have a query string that this library can decode into user inf
 There are 3 variations of this process:
 
 1. [signinRedirect](https://github.com/davidamidon/oidc-client-js/wiki/UserManager-Methods#user-content-signinredirect), where the library navigates the browser away from your page to the login form on the authentication server
-2. `signinSilent`, where the library generates a hidden iframe into which the browser loads a URL on the authentication server
+2. [signinSilent](https://github.com/davidamidon/oidc-client-js/wiki/UserManager-Methods#user-content-signinsilent), where the library generates a hidden iframe into which the browser loads a URL on the authentication server
 3. `signingPopup`, where the library opens a popup window with a URL on the authentication server
 
 It may not be possible to distinguish which variation is being used from the query string generated buy your authentication server, so you should expect to need a separate redirect handler URL for each variation that you use.
